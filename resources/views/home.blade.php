@@ -5,18 +5,18 @@
 @section('content')
 
     {{-- HERO --}}
-    <section class="bg-brand text-warm-white py-24 px-6 text-center">
+    <section class="bg-coffee text-cream py-24 px-6 text-center">
 
         <h1 class="text-4xl md:text-6xl font-bold mb-6">
             El origen de un buen café
         </h1>
 
-        <p class="text-lg md:text-xl text-beige mb-8">
+        <p class="text-lg md:text-xl mb-8">
             Descubre los sabores y aromas del café guatemalteco.
         </p>
 
         <a href="#productos"
-            class="inline-block bg-terracotta hover:bg-coffee text-warm-white font-semibold px-8 py-3 rounded-lg transition">
+            class="inline-block bg-gold hover:brightness-90 text-cream font-semibold px-8 py-3 rounded-lg transition">
             Descubrir nuestros cafés
         </a>
 
@@ -27,7 +27,7 @@
 
         <div class="text-center mb-12">
 
-            <h2 class="text-3xl font-bold text-brand-dark mb-4">
+            <h2 class="text-3xl font-bold text-coffee mb-4">
                 Nuestros cafés destacados
             </h2>
 
@@ -37,15 +37,15 @@
 
         </div>
 
-        {{-- Fichas de productos --}}
+        {{-- TARJETAS DE PRODUCTOS --}}
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
 
             @forelse ($products as $product)
 
-                <article class="bg-warm-white rounded-lg shadow-sm overflow-hidden">
+                <article class="bg-cream rounded-lg shadow-sm overflow-hidden">
 
                     {{-- Imagen --}}
-                    <div class="h-56 bg-beige flex items-center justify-center">
+                    <div class="h-56 bg-[#E8DED0] flex items-center justify-center">
                         <span class="text-coffee text-sm">
                             Imagen del producto
                         </span>
@@ -58,16 +58,16 @@
                             {{ $product->brand->name }}
                         </p>
 
-                        <h3 class="text-xl font-semibold text-brand-dark mb-3">
+                        <h3 class="text-xl font-semibold text-coffee mb-3">
                             {{ $product->name }}
                         </h3>
 
-                        <p class="text-lg font-bold text-brand mb-4">
+                        <p class="text-lg font-bold text-coffee mb-4">
                             {{ number_format($product->price, 2, ',', '.') }} €
                         </p>
 
                         <a href="#"
-                            class="inline-block bg-brand hover:bg-coffee text-warm-white px-5 py-2 rounded-lg transition">
+                            class="inline-block bg-gold hover:brightness-90 text-cream px-5 py-2 rounded-lg transition">
                             Ver producto
                         </a>
 

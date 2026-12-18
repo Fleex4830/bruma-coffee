@@ -5,20 +5,23 @@
 
 
 @theme {
-    --color-brand: #373d20;
-    --color-brand-dark: #172B24;
-    --color-cream: #F5F0E6;
-    --color-beige: #E6D8C5;
-    --color-coffee: #76513B;
-    --color-terracotta: #766153;
-    --color-warm-white: #FFFCF7;
+    
+     /* Crema: fondo de la página, Hero y secciones. Texto sobre fondos oscuros */
+  --color-cream: #F7F1E8;
+
+  /* Café: texto, títulos y precios. Fondo del header y del footer */
+  --color-coffee: #3B2A20;
+
+  /* Verde cafetal: solo botones y cosas que se pulsan (principal y secundario) */
+  --color-brand: #4F7A5A;
+
+  /* Dorado: etiquetas, hover de enlaces y enlace activo sobre fondo oscuro. */
+  --color-gold: #C8A15A;
+
+  /* Rojo tierra: solo mensajes de error, como "Sin stock" */
+  --color-danger: #A63D2F;
 
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
 }
 
 
-/* prueba de vite*/
-
-body{
-    background-color: beige;
-}
