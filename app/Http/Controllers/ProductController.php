@@ -42,7 +42,7 @@ class ProductController extends Controller
         }
 
 
-        if($request->filled('intensity')){
+        if ($request->filled('intensity')) {
             $query->whereIn('intensity', $request->intensity);
         }
 
@@ -51,16 +51,38 @@ class ProductController extends Controller
             $query->where('name', 'LIKE', '%' . $request->search . '%');
         }
 
-        $products = $query->latest()->get();
+        /* Ordenación de productos */
+        $sort = $request->input('sort', 'latest');
+
+        switch ($sort) {
+
+            case 'price_asc':
+                $query->orderBy('price', 'asc');
+                break;
+
+            case 'price_desc':
+                $query->orderBy('price', 'desc');
+                break;
+
+            case 'name_asc':
+                $query->orderBy('name', 'asc');
+                break;
+
+            default:
+                $query->latest();
+                break;
+        }
+
+        $products = $query->get();
 
         $categories = Category::orderBy('name')->get();
         $brands = Brand::orderBy('name')->get();
         $regions = Region::orderBy('name')->get();
         $presentations = ['Grano', 'Molido', 'Cápsulas'];
-        $roast_types= ['Claro','Medio', 'Oscuro'];
-        $intensity = ['Suave','Media','Fuerte'];
+        $roast_types = ['Claro', 'Medio', 'Oscuro'];
+        $intensity = ['Suave', 'Media', 'Fuerte'];
 
 
-        return view('products.index', compact('products', 'categories', 'brands', 'regions', 'presentations', 'roast_types','intensity',));
+        return view('products.index', compact('products', 'categories', 'brands', 'regions', 'presentations', 'roast_types', 'intensity', ));
     }
 }

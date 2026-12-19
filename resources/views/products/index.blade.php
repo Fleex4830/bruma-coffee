@@ -36,7 +36,6 @@
                     <hr>
                     <br>
                 
-                    <form method="GET" action="{{route('products.index')}}">
                         {{-- buscador de los productos--}}
                         <div class="mb-6">
 
@@ -45,6 +44,24 @@
                             </h3>
 
                             <form method="GET" action="{{ route('products.index') }}">
+                                
+
+                                {{-- conservamos los filtros colocados--}}
+                                @foreach (request()->except('search') as $key => $value)
+
+                                    @if (is_array($value))
+
+                                        @foreach ($value as $item)
+                                            <input type="hidden" name="{{ $key }}[]" value="{{ $item }}">
+                                        @endforeach
+
+                                    @else
+
+                                        <input type="hidden" name="{{ $key }}" value="{{ $value }}">
+
+                                    @endif
+
+                                @endforeach
 
                                 <input
                                     type="text"
@@ -61,7 +78,32 @@
                             </form>
 
                         </div>
-                        
+                    <form method="GET" action="{{ route('products.index') }}">
+
+                            {{-- forma de no perder los filtro aplicados--}}
+                            @foreach (request()->except([
+                                'category',
+                                'brands',
+                                'regions',
+                                'presentations',
+                                'roast_type',
+                                'intensity'
+                            ]) as $key => $value)
+
+                                @if (is_array($value))
+
+                                    @foreach ($value as $item)
+                                        <input type="hidden" name="{{ $key }}[]" value="{{ $item }}">
+                                    @endforeach
+
+                                @else
+
+                                    <input type="hidden" name="{{ $key }}" value="{{ $value }}">
+
+                                @endif
+
+                            @endforeach
+
                         {{-- Filtro de las categorias --}}
                         <div class="mb-6">
 
@@ -220,8 +262,7 @@
                                             type="checkbox"
                                             name="intensity[]"
                                             value="{{ $intense }}"
-                                            {{ in_array($intense, (array) request('intensity', [])) ? 'checked' : '' }}
-                                        >
+                                            {{ in_array($intense, (array) request('intensity', [])) ? 'checked' : '' }}>
 
                                         {{ $intense }}
 
@@ -232,10 +273,17 @@
                             </div>
 
                         </div>
-                        <button type="submit"
-                            class="mt-4 w-full rounded-lg bg-brand px-4 py-2 text-cream font-semibold hover:brightness-90 transition">
-                            Aplicar filtros
-                        </button>
+                        <div class=" grid grid-cols-2 gap-4"> 
+                            <a href="{{ route('products.index') }}"
+                                class="mt-4 w-full rounded-lg bg-danger px-4 py-2 text-cream font-semibold hover:brightness-90 transition">
+                                Limpiar filtros
+                            </a>
+                            <button type="submit"
+                                class="mt-4 w-full rounded-lg bg-brand px-4 py-2 text-cream font-semibold hover:brightness-90 transition">
+                                Aplicar filtros
+                            </button>
+                        </div>
+                        
                     </form>
                 </div>
 
@@ -253,12 +301,49 @@
 
                     
 
-                    <select class="border border-coffee/20 rounded-lg px-4 py-2 bg-white text-coffee">
-                        <option>Ordenar por</option>
-                        <option>Precio: menor a mayor</option>
-                        <option>Precio: mayor a menor</option>
-                        <option>Nombre: A-Z</option>
-                    </select>
+                    <form method="GET" action="{{ route('products.index') }}">
+
+                        {{-- Conservamos los filtros activos --}}
+                        @foreach (request()->except('sort') as $key => $value)
+
+                            @if (is_array($value))
+
+                                @foreach ($value as $item)
+                                    <input type="hidden" name="{{ $key }}[]" value="{{ $item }}">
+                                @endforeach
+
+                            @else
+
+                                <input type="hidden" name="{{ $key }}" value="{{ $value }}">
+
+                            @endif
+
+                        @endforeach
+
+                        <select
+                            name="sort"
+                            onchange="this.form.submit()"
+                            class="border border-coffee/20 rounded-lg px-4 py-2 bg-white text-coffee">
+
+                            <option value="latest" {{ request('sort', 'latest') == 'latest' ? 'selected' : '' }}>
+                                Más recientes
+                            </option>
+
+                            <option value="price_asc" {{ request('sort') == 'price_asc' ? 'selected' : '' }}>
+                                Precio: menor a mayor
+                            </option>
+
+                            <option value="price_desc" {{ request('sort') == 'price_desc' ? 'selected' : '' }}>
+                                Precio: mayor a menor
+                            </option>
+
+                            <option value="name_asc" {{ request('sort') == 'name_asc' ? 'selected' : '' }}>
+                                Nombre: A-Z
+                            </option>
+
+                        </select>
+
+                    </form>
 
                 </div>
 
