@@ -296,7 +296,7 @@
                 <div class="flex items-center justify-between mb-6">
 
                     <p class="text-coffee">
-                        {{ $products->count() }} productos encontrados
+                        {{ $products->total() }} productos encontrados
                     </p>
 
                     
@@ -414,6 +414,10 @@
 
                     @endforelse
 
+                </div>
+
+                <div class=" mt-10 ">
+                    {{ $products->links(data: ['class' => 'pagination-coffee']) }}
                 </div>
 
             </div>

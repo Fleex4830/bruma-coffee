@@ -72,8 +72,8 @@ class ProductController extends Controller
                 $query->latest();
                 break;
         }
-
-        $products = $query->get();
+        /*la propiedad paginate nos ayudara a agregar paginacion al catalogo */
+        $products = $query->paginate(6)->withQueryString();
 
         $categories = Category::orderBy('name')->get();
         $brands = Brand::orderBy('name')->get();
