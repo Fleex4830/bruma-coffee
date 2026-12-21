@@ -397,7 +397,7 @@
                                     {{ number_format($product->price, 2, ',', '.') }} €
                                 </p>
 
-                                <a href="#"
+                                <a href="{{route('products.show', $product)}}"
                                     class="inline-block bg-gold hover:brightness-90 text-cream px-5 py-2 rounded-lg transition">
                                     Ver producto
                                 </a>
@@ -415,9 +415,9 @@
                     @endforelse
 
                 </div>
-
+                <hr>
                 <div class=" mt-10 ">
-                    {{ $products->links(data: ['class' => 'pagination-coffee']) }}
+                    {{ $products->links() }}
                 </div>
 
             </div>

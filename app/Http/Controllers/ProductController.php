@@ -85,4 +85,16 @@ class ProductController extends Controller
 
         return view('products.index', compact('products', 'categories', 'brands', 'regions', 'presentations', 'roast_types', 'intensity', ));
     }
+
+    public function show (Product $product){
+
+            $product->load(['category', 'brand', 'region']);
+
+            if(!$product->is_active || $product->stock <=0 ){
+                abort(404);
+            }
+
+            return view('products.show', compact('product'));
+            
+    }
 }
