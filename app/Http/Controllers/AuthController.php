@@ -51,6 +51,48 @@ class AuthController extends Controller
     // Mostrar formulario de inicio de sesion
     public function login()
     {
+    return view('auth.login');
+    }
 
+
+    // proceso de login
+    public function authenticate(Request $request)
+    {
+        // Validar los datos del formulario
+        $credentials = $request->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required', 'string'],
+        ]);
+
+        
+        if (Auth::attempt($credentials)) {
+            //esto regenera la sesion
+            $request->session()->regenerate();
+
+            // Redirigir al inicio
+            return redirect()->route('home');
+        }
+
+        // Si las credenciales son incorrectas
+        //tambien devolvemos solo el email para la persitencia del formulario
+        return back()->withErrors([
+            'email' => 'El correo electrónico o la contraseña no son correctos.',
+        ])->onlyInput('email');
+    }
+
+    // este es el encargado de logout
+    public function logout(Request $request)
+    {
+        //cerramos la sesion actual 
+        Auth::logout();
+
+        // Invalidar la sesión actual
+        $request->session()->invalidate();
+
+        // Regenerar el token CSRF
+        $request->session()->regenerateToken();
+
+        // Redirigir al inicio
+        return redirect()->route('home');
     }
 }

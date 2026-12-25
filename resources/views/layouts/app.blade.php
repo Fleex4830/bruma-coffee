@@ -50,10 +50,37 @@
 
             <div class="flex items-center gap-6">
 
-                <a href="#" class="text-base hover:text-gold transition">
-                    Mi cuenta
-                </a>
+                {{-- Opciones para usuarios invitados --}}
+                @guest
 
+                    <a href="{{ route('login') }}" class="text-base hover:text-gold transition">
+                        Iniciar sesión
+                    </a>
+
+                    <a href="{{ route('register') }}" class="text-base hover:text-gold transition">
+                        Crear cuenta
+                    </a>
+
+                @endguest
+
+                {{-- Opciones para usuarios autenticados --}}
+                @auth
+
+                    <a href="#" class="text-base hover:text-gold transition">
+                        Mi cuenta
+                    </a>
+
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+
+                        <button type="submit" class="text-base hover:text-gold transition">
+                            Cerrar sesión
+                        </button>
+                    </form>
+
+                @endauth
+
+                {{-- Carrito --}}
                 <a href="#" class="text-base hover:text-gold transition">
                     Carrito
                 </a>
